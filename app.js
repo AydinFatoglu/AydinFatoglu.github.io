@@ -1,20 +1,22 @@
 const API="https://api.github.com/users/AydinFatoglu/repos?per_page=100&sort=updated",CACHE="af-repositories-v2",CACHE_TIME="af-repositories-updated-v2";
 const fallback=[
- {name:"HP-DeskJet3700-USB-EWS-Gateway",description:"HTTPS/TLS uyumsuzluğu nedeniyle erişilemeyen yazıcı yönetim arayüzünü USB LEDM ile yeniden erişilebilir hale getiren teknik çözüm.",html_url:"https://github.com/AydinFatoglu/HP-DeskJet3700-USB-EWS-Gateway",homepage:"https://aydinfatoglu.github.io/HP-DeskJet3700-USB-EWS-Gateway/",language:"Python",topics:["usb","printer","gateway","windows"],updated_at:"2026-11-09T06:42:03Z",stargazers_count:0},
+ {name:"HP-DeskJet3700-USB-EWS-Gateway",description:"HTTPS/TLS uyumsuzluğu nedeniyle erişilemeyen yazıcı yönetim arayüzünü USB LEDM ile yeniden erişilebilir hale getiren teknik çözüm.",html_url:"https://github.com/AydinFatoglu/HP-DeskJet3700-USB-EWS-Gateway",homepage:"https://aydinfatoglu.github.io/HP-DeskJet3700-USB-EWS-Gateway/",language:"Python",topics:["usb","printer","gateway","windows"],has_pages:true,updated_at:"2026-11-09T06:42:03Z",stargazers_count:0},
  {name:"gnirehtet-usb-windows",description:"Gnirehtet USB internet bağlantısını güvenilir biçimde yöneten Windows servisi, bağımsız uygulama ve masaüstü arayüzü.",html_url:"https://github.com/AydinFatoglu/gnirehtet-usb-windows",homepage:"",language:"Python",topics:["adb","android","usb","windows-service"],updated_at:"2026-11-28T08:00:00Z",stargazers_count:0}
 ];
 const rules=[
- ["Android & Cihaz",["android","adb","apk","device","tv","fire","gnirehtet"]],
- ["Sistem & Ağ",["windows","powershell","network","usb","printer","gateway","service","server","ews"]],
- ["Otomasyon",["automation","python","script","tool","cli","bot","tracker"]],
- ["Web & Uygulama",["web","html","css","javascript","typescript","react","api"]]
+ ["VDI & Altyapı",["horizon","vmware","vcenter","vdi","thinclient","thinstation","xibo","centos","debian","raspi","porteus"]],
+ ["Medya & Erişilebilirlik",["speech","text-to","speach","tts","dvd","iptv","webcam","encoder"]],
+ ["Ağ & Donanım",["network","usb internet","gnirehtet","disk imager","printer","gateway","traffic","trafic","sd card"]],
+ ["Android & Cihaz",["android","adb","apk","crown","echo show","vibecast","cast receiver"]],
+ ["Windows & Otomasyon",["windows","powershell","automation","service","notepad","teams","active directory","flash","pcinfo","sysinfo","folder sync","app controller"]],
+ ["Web & Uygulama",["browser","web","html","css","javascript","typescript","react","pyqtie","ie11"]]
 ];
 const state={repos:[],query:"",category:"Tümü",sort:"updated"},el={grid:q("#project-grid"),template:q("#project-template"),categories:q("#category-bar"),search:q("#search-input"),sort:q("#sort-select"),results:q("#results-count"),count:q("#project-count"),status:q("#connection-status"),sync:q("#sync-time"),empty:q("#empty-state"),clear:q("#clear-filters")};
 function q(selector){return document.querySelector(selector)}
 function norm(value=""){return String(value).toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function repoText(repo){return norm([repo.name,repo.description,repo.language,...(repo.topics||[])].join(" "))}
-function category(repo){const text=repoText(repo);for(const [name,keys] of rules)if(keys.some(key=>text.includes(key)))return name;return "Diğer"}
-function prepare(repos){const map=new Map();[...fallback,...repos].forEach(repo=>{if(!repo||repo.private||repo.archived||repo.name==="AydinFatoglu.github.io")return;const value={...(map.get(repo.name)||{}),...repo};value.category=category(value);map.set(value.name,value)});return [...map.values()]}
+function category(repo){if(repo.has_pages)return "GitHub Pages";const text=repoText(repo);for(const [name,keys] of rules)if(keys.some(key=>text.includes(key)))return name;return repo.language==="Python"?"Python Araçları":"Diğer"}
+function prepare(repos){const map=new Map();[...fallback,...repos].forEach(repo=>{if(!repo||repo.private||repo.archived||repo.name==="AydinFatoglu.github.io")return;const value={...(map.get(repo.name)||{}),...repo};value.category=category(value);if(value.has_pages&&!value.homepage)value.homepage=`https://aydinfatoglu.github.io/${value.name}/`;map.set(value.name,value)});return [...map.values()]}
 function date(value){return value?new Intl.DateTimeFormat("tr-TR",{day:"2-digit",month:"short",year:"numeric"}).format(new Date(value)):"Tarih yok"}
 function readCache(){try{const data=JSON.parse(localStorage.getItem(CACHE)||"[]");return Array.isArray(data)?data:[]}catch{return[]}}
 function writeCache(repos){try{localStorage.setItem(CACHE,JSON.stringify(repos));localStorage.setItem(CACHE_TIME,new Date().toISOString())}catch{}}
