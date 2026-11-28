@@ -17,7 +17,7 @@
   <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="Aydın Fatoglu ana sayfa"><span class="brand-mark">AF</span><span>Aydın Fatoglu</span></a>
-    <nav aria-label="Ana navigasyon"><a href="#projects">Projeler</a><a href="https://github.com/AydinFatoglu" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+    <nav aria-label="Ana navigasyon"><a href="#published">Yayınlar</a><a href="#projects">Projeler</a><a href="https://github.com/AydinFatoglu" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
@@ -34,8 +34,12 @@
         <div class="terminal-line"><span>$</span> github repos --auto-fetch<span class="cursor"></span></div>
       </aside>
     </section>
+    <section class="published-section" id="published" aria-labelledby="published-title">
+      <div class="section-heading"><div><p class="section-index">01 / CANLI YAYINLAR</p><h2 id="published-title">Yayındaki sayfalar</h2></div><p>Repo ekranına uğramadan doğrudan kullanabileceğiniz rehberler, çözüm hikâyeleri ve yayınlanmış web deneyimleri.</p></div>
+      <div class="published-grid" id="published-grid"></div>
+    </section>
     <section class="work-section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><div><p class="section-index">01 / PROJELER</p><h2 id="projects-title">Üretilen işler</h2></div><p>GitHub depoları otomatik çekilir. Son başarılı liste cihazınızda saklanır; arama ve filtreleme çevrimdışıyken de çalışır.</p></div>
+      <div class="section-heading"><div><p class="section-index">02 / PROJELER</p><h2 id="projects-title">Üretilen işler</h2></div><p>GitHub depoları otomatik çekilir. Son başarılı liste cihazınızda saklanır; arama ve filtreleme çevrimdışıyken de çalışır.</p></div>
       <div class="control-deck" role="search">
         <label class="search-field" for="search-input"><span aria-hidden="true">⌕</span><input id="search-input" type="search" autocomplete="off" placeholder="Proje, teknoloji veya açıklama ara…"><kbd>Ctrl K</kbd></label>
         <div class="view-status" id="connection-status" role="status" aria-live="polite"><span class="status-dot"></span><span>Projeler yükleniyor</span></div>
@@ -48,6 +52,7 @@
   </main>
   <footer><div><span class="brand-mark small">AF</span><p>Merakla üretilmiş, açıkça belgelenmiş.</p></div><p>GitHub Pages üzerinde otomatik güncellenir · <span id="year"></span></p></footer>
   <template id="project-template"><article class="project-card"><div class="card-topline"><span class="category-pill"></span><span class="project-index"></span></div><div><h3></h3><p class="project-description"></p></div><div class="tech-list"></div><div class="card-meta"><span class="updated-at"></span><span class="star-count" aria-label="GitHub yıldızı"></span></div><a class="card-link" target="_blank" rel="noopener noreferrer"><span>Projeyi incele</span><b>↗</b></a></article></template>
+  <template id="published-template"><a class="published-card" target="_blank" rel="noopener noreferrer"><div class="published-number"></div><div><span class="live-badge"><i></i> Canlı</span><h3></h3><p></p></div><b>Sayfayı aç ↗</b></a></template>
   <script src="/app.js" defer></script>
 </body>
 </html>
