@@ -1,0 +1,10 @@
+{
+  "name":"Aydın Fatoglu — Proje Laboratuvarı",
+  "short_name":"AF Projeler",
+  "description":"Windows, Python, PowerShell, Android ve cihaz entegrasyonu projeleri.",
+  "start_url":"/",
+  "display":"standalone",
+  "background_color":"#080a0d",
+  "theme_color":"#0a0d12",
+  "lang":"tr"
+}
